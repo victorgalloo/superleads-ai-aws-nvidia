@@ -54,6 +54,9 @@ Hermes Agent y encendido 24/7 en EC2 (mx-central-1) con Claude en Bedrock.
   comerciales públicas, investigación de alianzas, vigías del entrenamiento y autosupervisión.
 - **Recibe instrucciones por notas de voz de WhatsApp** y contesta con texto o voz.
 
+Cómo se dirige ese equipo en el día a día (un agente por área, pendientes de un clic, rutinas que se corrigen
+solas): [Constanza Harness](https://github.com/victorgalloo/victorgalloo/blob/main/proyectos/constanza-harness.md).
+
 **Constanza será nuestro harness.** El mismo harness (fichas por escuela, reglas, ejemplos de estilo y una guardia en
 código que bloquea precios y becas) sacó **8.2 / 10** con Claude Fable 5.2 en Bedrock en nuestro examen a ciegas,
 contra 4.2 de la IA de admisiones que usan hoy las escuelas, con **0% de precios** e invitación a la visita en el 94%

@@ -53,6 +53,9 @@ framework and running 24/7 on EC2 (mx-central-1) with Claude on Bedrock.
   partnership research, training watchers and self-supervision.
 - **Takes instructions by WhatsApp voice notes** and answers by text or voice.
 
+How that team is run day to day (one agent per area, one-click pending items, routines that fix themselves):
+[Constanza Harness](https://github.com/victorgalloo/victorgalloo/blob/main/en/constanza-harness.md).
+
 **Constanza will be our harness.** The same harness (per-school fact sheets, rules, style examples and a code guard
 that blocks prices and scholarships) scored **8.2 / 10** with Claude Fable 5.2 on Bedrock in our blind exam, against
 4.2 for the admissions AI schools use today, with **0% price quotes** and the visit offered in 94% of replies. That
