@@ -150,7 +150,7 @@ Los dos jueces ordenan los sistemas casi igual.
 7. **El harness vale lo que vale su ficha.** Los datos oficiales de cada escuela son la siguiente palanca.
 8. **Planear la capacidad de GPU.** La L40S bajo demanda esperó más de 30 minutos y la H100 (p5) nunca arrancó en 4
    intentos; lanzar en dos tipos de máquina y quedarse con la primera evitó pagar doble.
-9. **Las reglas de la guardia van en código.** Cero precios y cero becas en todas las versiones, sin importar el modelo.
+9. **Las reglas de la guardia van en código.** Sin importar el modelo, no da precios por mensaje: los confirma un asesor (la guardia en código no deja salir un monto).
 
 ## 8. Costo de todo el laboratorio
 

@@ -148,7 +148,7 @@ systems in nearly the same order.
 7. **The harness is only as right as its fact sheet.** Official school data is the next quality lever.
 8. **Plan for GPU capacity.** On-demand L40S waited 30+ minutes and H100 (p5) never started in 4 attempts; launching
    on two instance types at once and keeping the first one avoided paying twice.
-9. **Guard rules belong in code.** Zero price or scholarship quotes across every version, regardless of model.
+9. **Guard rules belong in code.** Regardless of the model, it does not quote prices by message: an advisor confirms them (the code guard blocks any amount).
 
 ## 8. Cost of the whole research track
 
