@@ -5,6 +5,33 @@
 Weekly log of new work done on AWS and NVIDIA. Newest first. Numbers come from our own logs; estimates are marked.
 Updated by a weekly routine of the operations agent (see `ROUTINE.md`).
 
+## Week of 21–27 Nov 2026
+
+**Admissions AI (NVIDIA + AWS)**
+- New teacher: **NVIDIA Nemotron 3 Super 120B on Amazon Bedrock**, reasoning, writes the target answers. On our blind
+  exam (674 turns from 21 schools) it scores 6.99 and invents data in 2.4% of answers.
+- **Nemotron v7** (fine-tuned on 4× L40S spot in SageMaker, 2,206 examples, $111.73 of GPU): answers judged as
+  inventing data fell by half, from 6.5% (v6) to **3.3%**; 95% of answers invite to a campus visit; preferred over
+  today's CRM AI in 84% of turns. 3 of 4 goals written before training were met; overall score did not move (6.9),
+  and we report it as is. GPT-6 Sol on Bedrock, with our same harness and exam only, stays ahead (7.7).
+- Harness v1.2–v1.4: guards moved into code (no prices or scholarships by message; an advisor confirms them), plus a
+  daily **shadow mode** that answers real conversations offline and compares with what was actually sent.
+- v8 and v9 under way: distillation spread over 3 Bedrock regions, SFT that resumes from its last checkpoint instead
+  of restarting, DPO pairs filtered in code. Goals pre-registered before training.
+- 3D rendering for our videos on SageMaker L40S (Blender Cycles + OptiX), racing g5 and g6e pools for capacity.
+- SageMaker total: 75 jobs, 71.4 billable hours, $787.26 (estimate at list price).
+
+**Operations agent**
+- A **credit guard in code**: when no AWS credit is available, nothing calls Bedrock or launches SageMaker.
+- GPU quota increases for SageMaker requested directly in the console by the agent itself.
+- Constanza on Bedrock this week: ~14,300 model calls (estimate ~$830 at list price); since October ~47,800 calls.
+- Routines: 184 defined, 140 enabled.
+
+**Open source on AWS**
+- Public pull requests to AWS sample and SDK repos: `awslabs/agentcore-samples` (#2413 fix to the registry end-to-end sample,
+  #2414 fix to the harness travel-agent sample) and `strands-agents/harness-sdk` (#6468), plus two more to Hermes Agent
+  (#158458, #159082, the second for Bedrock models).
+
 ## Week of 16–20 Nov 2026
 
 **Admissions AI (NVIDIA + AWS)**

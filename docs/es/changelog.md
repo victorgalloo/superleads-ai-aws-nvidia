@@ -5,6 +5,35 @@
 Registro semanal del trabajo nuevo en AWS y NVIDIA. Lo más nuevo arriba. Los números salen de nuestros registros; lo
 estimado se marca. Lo actualiza una rutina semanal del agente de operaciones (ver `ROUTINE.md`).
 
+## Semana del 21 al 27 de noviembre de 2026
+
+**IA de admisiones (NVIDIA + AWS)**
+- Maestro nuevo: **NVIDIA Nemotron 3 Super 120B en Amazon Bedrock**, razonando, escribe las respuestas objetivo. En
+  nuestro examen a ciegas (674 turnos de 21 escuelas) saca 6.99 e inventa datos en 2.4 % de las respuestas.
+- **Nemotron v7** (entrenado en 4× L40S spot en SageMaker, 2,206 ejemplos, $111.73 USD de GPU): las respuestas que el
+  juez marca con datos inventados bajaron a la mitad, de 6.5 % (v6) a **3.3 %**; 95 % invitan a la visita; preferida
+  frente a la IA actual del CRM en 84 % de los turnos. Cumplió 3 de 4 metas escritas antes de entrenar; la nota global
+  no se movió (6.9) y se reporta tal cual. GPT-6 Sol en Bedrock, con nuestro mismo harness y solo para examen, sigue
+  arriba (7.7).
+- Harness v1.2–v1.4: candados en código (sin precios ni becas por mensaje; los confirma un asesor) y un **modo
+  sombra** diario que contesta pláticas reales sin enviarlas y compara con lo que de verdad salió.
+- v8 y v9 en curso: destilación repartida en 3 regiones de Bedrock, SFT que retoma desde su último punto guardado en
+  vez de empezar de cero y pares DPO filtrados en código. Metas prerregistradas antes de entrenar.
+- Render 3D para nuestros videos en L40S de SageMaker (Blender Cycles + OptiX), con carrera entre g5 y g6e por capacidad.
+- SageMaker acumulado: 75 jobs, 71.4 horas facturables, $787.26 USD (estimado a precio de lista).
+
+**Agente de operaciones**
+- **Candado de créditos en código**: sin crédito de AWS disponible no se llama a Bedrock ni se lanza SageMaker.
+- El propio agente pidió en la consola los aumentos de cuota de GPU de SageMaker.
+- Constanza en Bedrock esta semana: ~14,300 llamadas al modelo (estimado ~$830 USD a precio de lista); desde octubre
+  ~47,800.
+- Rutinas: 184 definidas, 140 activas.
+
+**Código abierto sobre AWS**
+- Pull requests públicos a repos de ejemplos y SDK de AWS: `awslabs/agentcore-samples` (#2413, arreglo al ejemplo de registro
+  de punta a punta; #2414, arreglo al ejemplo de agente de viajes con harness) y `strands-agents/harness-sdk` (#6468), y dos más
+  a Hermes Agent (#158458, #159082, este para modelos de Bedrock).
+
 ## Semana del 16 al 20 de noviembre de 2026
 
 **IA de admisiones (NVIDIA + AWS)**
