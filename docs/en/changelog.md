@@ -5,6 +5,12 @@
 Weekly log of new work done on AWS and NVIDIA. Newest first. Numbers come from our own logs; estimates are marked.
 Updated by a weekly routine of the operations agent (see `ROUTINE.md`).
 
+## Cut of 3 Dec 2026
+
+- **Spend by service, now from Cost Explorer:** $18,352 USD of usage from 13 Oct to 3 Dec, covered by credits. 88% is
+  Claude on Amazon Bedrock (Opus 5.5 and Fable 5.2), 7% SageMaker GPU. Table in [AWS usage](aws-usage.md).
+- **Next: operations first.** It is the workload that already runs every day and the one that grows with each institution.
+
 ## Week of 21–27 Nov 2026
 
 **Admissions AI (NVIDIA + AWS)**

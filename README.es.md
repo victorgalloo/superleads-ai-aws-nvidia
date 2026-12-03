@@ -22,15 +22,18 @@ Contiene **solo documentación**: nada de código, nada de datos de clientes, ni
 
 ## Crecer junto con AWS
 
-**Lo que construimos con los créditos hasta hoy (oct–nov 2026):**
+**Lo que construimos con los créditos hasta hoy (oct–dic 2026):**
 
 - **Constanza, nuestra IA, encendida 24/7** en Amazon EC2 en **mx-central-1 (México)** con Claude en **Amazon Bedrock**.
 - **Nuestro propio modelo de admisiones**: NVIDIA Nemotron entrenado con GPU de **Amazon SageMaker** (75 jobs,
   $787.26 USD a precio de lista), a partir de un corpus anonimizado de 1.3M mensajes en **Amazon S3**.
 - **Un examen a ciegas** de 300 mensajes reales de prospectos, calificado en Bedrock, que nos dice a qué sistema
   confiarle una escuela.
+- **Uso medido en AWS del 13 de octubre al 3 de diciembre de 2026: $18,352 USD**, cubierto con créditos (Cost
+  Explorer): 88% Claude en Bedrock, 7% GPU de SageMaker, 3% otros modelos en Bedrock y 3% EC2 y lo demás.
+  Detalle por servicio en [Uso de AWS](docs/es/aws-usage.md).
 
-**Lo que crece con nosotros.** Cada institución nueva suma conversaciones, llamadas y rutinas. El stack está hecho para
+**Lo que crece con nosotros.** Empezamos por la operación: es la carga que ya corre todos los días. Cada institución nueva suma conversaciones, llamadas y rutinas. El stack está hecho para
 que pasar de ~100 instituciones a varias veces eso sume carga en la nube, no personal en la misma proporción.
 
 | Carga | Servicio de AWS | Hoy (medido) | Al crecer (plan; los costos son estimaciones) |
@@ -119,7 +122,7 @@ Metodología y advertencias completas: [Entrenamiento y evaluación](docs/es/tra
 |---|---|
 | Jobs de GPU en SageMaker (us-east-1) | 75 jobs, 71.4 horas facturables, **$787.26 USD** (estimado a precio de lista; casi todo en 4× L40S spot; tope de $1,500 USD para entrenar v8–v9) |
 | Llamadas a Bedrock del examen | Semana del 21 al 27 de nov: 188,706 llamadas (149,673 a Nemotron 3 Super 120B como maestro; el resto, jueces y modelos de referencia) |
-| Bedrock de Constanza (desde oct-2026) | ~47,800 llamadas al modelo, ~$3,140 USD a precio de lista (estimación del propio agente) |
+| Bedrock de Constanza (desde oct-2026) | ~47,800 llamadas al modelo, ~$3,140 USD a precio de lista (estimación del propio agente). Facturado por Claude en Bedrock en toda la cuenta al 3-dic: $16,069 USD (Cost Explorer) |
 | Corpus de entrenamiento en S3 | 1 bucket, 4,993 objetos, ~337 GB (datos anonimizados, checkpoints, salidas) |
 | Servidor siempre encendido | 1× EC2 m7i.2xlarge, mx-central-1 (México) |
 | Rutinas programadas | 184 definidas, 140 activas |

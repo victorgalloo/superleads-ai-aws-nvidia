@@ -6,7 +6,7 @@
 
 | Source | Status |
 |---|---|
-| Cost Explorer (`ce:GetCostAndUsage`) | **Not readable** from the server's instance role (AccessDenied). Credit consumption by service is therefore not shown here; it can be added from the billing console. |
+| Cost Explorer (`ce:GetCostAndUsage`) | Permitted since late November 2026. Source of the per-service spend table below. |
 | `ec2:DescribeInstances`, `s3:ListAllMyBuckets`, `sagemaker:ListTrainingJobs`, CloudWatch metrics | Not permitted for the server role (least-privilege policy). |
 | `sagemaker:DescribeTrainingJob` per job | Permitted. Used for per-job instance type, status and **billable seconds**. |
 | S3 object listing of the project bucket | Permitted. Used for object count and size. |
@@ -15,6 +15,23 @@
 
 Dollar amounts below are **estimates**: billable seconds or tokens × public list price. Actual charges (and credits
 applied) come from AWS billing.
+
+## Spend by service (Cost Explorer)
+
+From 13 Oct to 3 Dec 2026 (3 Dec still in progress). Usage before credits, in USD; all of it was covered by credits.
+
+| Service | USD |
+|---|---|
+| Claude Opus 5.5 on Amazon Bedrock | 8,845.63 |
+| Claude Fable 5.2 on Amazon Bedrock | 6,433.79 |
+| Claude Sonnet 5.5 on Amazon Bedrock | 522.62 |
+| Other Claude models on Bedrock | 267.03 |
+| Amazon SageMaker (training GPU) | 1,209.43 |
+| Other models on Bedrock (exam and teacher) | 534.79 |
+| Amazon EC2 and the rest | 538.90 |
+| **Total** | **18,352.19** |
+
+By month: October 587.19, November 15,195.39, December (1–3) 2,569.61.
 
 ## Services and how we use them
 
@@ -76,7 +93,7 @@ period the scheduler logged ~7,300 runs that made no model call (script-only rou
 
 ## What we could not verify
 
-- Credits consumed and remaining, by service (needs Cost Explorer or the billing console).
+- Credits remaining (read in the billing console, not from the server).
 - EC2 hours and data transfer since launch (needs `ec2:Describe*` or billing).
 - Agent usage before October 2026 (not in the agent's database).
 - Bedrock calls made by the edge products (they use their own keys and logs).

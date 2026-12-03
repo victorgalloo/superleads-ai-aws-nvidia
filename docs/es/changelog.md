@@ -5,6 +5,13 @@
 Registro semanal del trabajo nuevo en AWS y NVIDIA. Lo más nuevo arriba. Los números salen de nuestros registros; lo
 estimado se marca. Lo actualiza una rutina semanal del agente de operaciones (ver `ROUTINE.md`).
 
+## Corte del 3 de diciembre de 2026
+
+- **Consumo por servicio, ya con Cost Explorer:** $18,352 USD de uso del 13 de octubre al 3 de diciembre, cubierto con
+  créditos. 88% es Claude en Amazon Bedrock (Opus 5.5 y Fable 5.2), 7% GPU de SageMaker. Tabla en
+  [Uso de AWS](aws-usage.md).
+- **Lo que sigue: la operación primero.** Es la carga que ya corre todos los días y la que crece con cada institución.
+
 ## Semana del 21 al 27 de noviembre de 2026
 
 **IA de admisiones (NVIDIA + AWS)**

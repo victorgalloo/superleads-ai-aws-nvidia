@@ -22,14 +22,17 @@ It contains **documentation only**: no source code, no customer data, no credent
 
 ## Growing together with AWS
 
-**What we built on credits so far (Oct–Nov 2026):**
+**What we built on credits so far (Oct–Dec 2026):**
 
 - **Constanza, our AI, live 24/7** on Amazon EC2 in **mx-central-1 (Mexico)** with Claude on **Amazon Bedrock**.
 - **Our own admissions model**: NVIDIA Nemotron fine-tuned on **Amazon SageMaker** GPUs (75 jobs, $787.26 at list
   price), from an anonymized corpus of 1.3M messages in **Amazon S3**.
 - **A blind exam** of 300 real prospect messages, judged on Bedrock, that tells us which system to trust with a school.
+- **Measured AWS usage from 13 Oct to 3 Dec 2026: $18,352 USD**, covered by credits (Cost Explorer): 88% Claude on
+  Bedrock, 7% SageMaker GPU, 3% other models on Bedrock and 3% EC2 and the rest. Per-service detail in
+  [AWS usage](docs/en/aws-usage.md).
 
-**What grows with us.** Every new institution adds conversations, calls and routines. The stack is built so that
+**What grows with us.** We start with operations: it is the workload that already runs every day. Every new institution adds conversations, calls and routines. The stack is built so that
 going from ~100 institutions to several times that adds cloud workload, not headcount in the same proportion.
 
 | Workload | AWS service | Today (measured) | As we grow (plan; costs are estimates) |
@@ -116,7 +119,7 @@ caveats: [Training and evaluation](docs/en/training-and-evaluation.md).
 |---|---|
 | SageMaker GPU jobs (us-east-1) | 75 jobs, 71.4 billable instance-hours, **$787.26** (estimated at list price; mostly 4× L40S spot; training budget for v8–v9 capped at $1,500) |
 | Bedrock calls for the evaluation harness | Week of 21–27 Nov: 188,706 calls (149,673 to Nemotron 3 Super 120B as teacher; judges and reference models the rest) |
-| Bedrock use by Constanza (since Oct 2026) | ~47,800 model calls, ~$3,140 at list price (agent's own estimate) |
+| Bedrock use by Constanza (since Oct 2026) | ~47,800 model calls, ~$3,140 at list price (agent's own estimate). Billed for Claude on Bedrock across the whole account as of 3 Dec: $16,069 USD (Cost Explorer) |
 | Training corpus in S3 | 1 bucket, 4,993 objects, ~337 GB (anonymized data, checkpoints, outputs) |
 | Always-on server | 1× EC2 m7i.2xlarge, mx-central-1 (Mexico) |
 | Scheduled routines | 184 defined, 140 enabled |

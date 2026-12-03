@@ -6,7 +6,7 @@
 
 | Fuente | Estado |
 |---|---|
-| Cost Explorer (`ce:GetCostAndUsage`) | **No se puede leer** desde el rol del servidor (AccessDenied). Por eso aquí no aparece el consumo de créditos por servicio; se puede agregar desde la consola de facturación. |
+| Cost Explorer (`ce:GetCostAndUsage`) | Permitido desde finales de noviembre de 2026. De ahí sale el consumo por servicio de la tabla de abajo. |
 | `ec2:DescribeInstances`, `s3:ListAllMyBuckets`, `sagemaker:ListTrainingJobs`, métricas de CloudWatch | No permitidos para el rol del servidor (política de mínimo privilegio). |
 | `sagemaker:DescribeTrainingJob` por job | Permitido. De ahí salen tipo de máquina, estado y **segundos facturables** de cada job. |
 | Listado de objetos del bucket del proyecto | Permitido. De ahí salen el número de objetos y el tamaño. |
@@ -15,6 +15,24 @@
 
 Los montos en dólares son **estimaciones**: segundos facturables o tokens × precio público de lista. El cargo real (y
 los créditos aplicados) los da la facturación de AWS.
+
+## Consumo por servicio (Cost Explorer)
+
+Del 13 de octubre al 3 de diciembre de 2026 (el 3 de diciembre, día en curso). Uso antes de créditos, en USD; todo
+quedó cubierto con créditos.
+
+| Servicio | USD |
+|---|---|
+| Claude Opus 5.5 en Amazon Bedrock | 8,845.63 |
+| Claude Fable 5.2 en Amazon Bedrock | 6,433.79 |
+| Claude Sonnet 5.5 en Amazon Bedrock | 522.62 |
+| Otros modelos Claude en Bedrock | 267.03 |
+| Amazon SageMaker (GPU de entrenamiento) | 1,209.43 |
+| Otros modelos en Bedrock (examen y maestro) | 534.79 |
+| Amazon EC2 y lo demás | 538.90 |
+| **Total** | **18,352.19** |
+
+Por mes: octubre 587.19, noviembre 15,195.39, diciembre (1 al 3) 2,569.61.
 
 ## Servicios y cómo los usamos
 
@@ -77,7 +95,7 @@ de solo script).
 
 ## Lo que no pudimos verificar
 
-- Créditos consumidos y restantes, por servicio (requiere Cost Explorer o la consola de facturación).
+- Créditos restantes (se leen en la consola de facturación, no desde el servidor).
 - Horas de EC2 y transferencia de datos desde el arranque (requiere `ec2:Describe*` o facturación).
 - Uso del agente antes de octubre de 2026 (no está en la base del agente).
 - Llamadas a Bedrock de los productos en el borde (usan sus propias llaves y registros).
