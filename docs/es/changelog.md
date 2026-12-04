@@ -5,6 +5,22 @@
 Registro semanal del trabajo nuevo en AWS y NVIDIA. Lo más nuevo arriba. Los números salen de nuestros registros; lo
 estimado se marca. Lo actualiza una rutina semanal del agente de operaciones (ver `ROUTINE.md`).
 
+## Semana del 28 de noviembre al 4 de diciembre de 2026
+
+**IA de admisiones (NVIDIA + AWS)**
+- **Nemotron 3 Super 120B en Amazon Bedrock como revisor de respaldo**: leyó 402 respuestas guardadas (134 que nuestro
+  juez marca con un dato sin respaldo y 268 limpias) y dijo si cada una afirma algo sin respaldo. Marcó 61 de 134
+  (45.5 %; la lectura escrita antes de correr pedía 67) y 20 de 268 limpias (7.5 %; pedía 27 o menos). No cumplió la
+  lectura fijada, así que no sale reparación del harness por esta vía, y se reporta tal cual. Costo: $0.31 USD de Bedrock.
+- Harness v1.9 (un piso por código para quien no es prospecto) probado en el **modo sombra** diario en días no vistos:
+  pasaron 43 de 95 turnos (45.3 %, meta 50). El vigente volvió a ser el v1.8. Las decisiones se escriben antes de contar.
+- Cuotas de GPU en SageMaker: AWS aprobó 6 de 7 solicitudes (H100 y L40S de entrenamiento); falta la H100 en spot.
+- Candado de créditos en código: un modelo entra solo a la tarea para la que se aprobó, y solo mientras aplique crédito.
+
+**Código abierto en AWS**
+- Dos pull requests públicos más a `awslabs/agentcore-samples`: #2424 (comandos de despliegue de browser con filtro de
+  dominios y proxy que corren tal cual) y #2451 (plantilla VPC de browser desplegada desde S3, por el límite de 51,200 bytes).
+
 ## Corte del 3 de diciembre de 2026
 
 - **Consumo por servicio, ya con Cost Explorer:** $18,352 USD de uso del 13 de octubre al 3 de diciembre, cubierto con
