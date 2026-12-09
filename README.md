@@ -110,7 +110,7 @@ caveats: [Training and evaluation](docs/en/training-and-evaluation.md).
 | [Architecture](docs/en/architecture.md) | System diagram: Constanza, data pipeline, training stack, products |
 | [Training and evaluation](docs/en/training-and-evaluation.md) | Datasets, pipeline, five attempts, results, lessons |
 | [AWS usage](docs/en/aws-usage.md) | Every AWS service we use, how, and the real numbers we could verify |
-| [NVIDIA](docs/en/nvidia.md) | Nemotron, NeMo AutoModel, NVFP4, L40S/H100, and how we use Inception |
+| [NVIDIA](docs/en/nvidia.md) | Nemotron, NeMo AutoModel, NVFP4, L40S/H100, the operations agent inside OpenShell, and how we use Inception |
 | [Changelog](docs/en/changelog.md) | Weekly log of new work |
 
 ## Numbers at a glance (verified from our own logs, Nov 2026)

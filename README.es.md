@@ -113,7 +113,7 @@ Metodología y advertencias completas: [Entrenamiento y evaluación](docs/es/tra
 | [Arquitectura](docs/es/architecture.md) | Diagrama del sistema: Constanza, datos, entrenamiento, productos |
 | [Entrenamiento y evaluación](docs/es/training-and-evaluation.md) | Datos, pipeline, cinco intentos, resultados, lecciones |
 | [Uso de AWS](docs/es/aws-usage.md) | Cada servicio de AWS, cómo lo usamos y los números reales que pudimos verificar |
-| [NVIDIA](docs/es/nvidia.md) | Nemotron, NeMo AutoModel, NVFP4, L40S/H100 y cómo usamos Inception |
+| [NVIDIA](docs/es/nvidia.md) | Nemotron, NeMo AutoModel, NVFP4, L40S/H100, el agente de operaciones dentro de OpenShell y cómo usamos Inception |
 | [Bitácora de cambios](docs/es/changelog.md) | Registro semanal del trabajo nuevo |
 
 ## Números de un vistazo (verificados con nuestros registros, nov-2026)

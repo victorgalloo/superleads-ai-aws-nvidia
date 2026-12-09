@@ -43,6 +43,40 @@ without written permission), and it makes the result an NVIDIA story end to end.
 - Gap to the best closed model (Fable 5.2: 8.2 on judge 2) is now ~1.5 points; the levers to close it are better fact
   sheets, a stronger teacher, and a bigger NVIDIA model (see roadmap).
 
+## Operations agent inside NVIDIA OpenShell, on Nemotron (since 8 Dec 2026)
+
+One profile of Constanza, our operations agent (built on the open-source Hermes Agent), now runs inside an **NVIDIA
+OpenShell** sandbox, with **Nemotron 3 Super 120B** as its model.
+
+| Piece | What runs |
+|---|---|
+| Sandbox | NVIDIA OpenShell v0.1.9 (Docker driver) on our Amazon EC2 server, through the OpenShell plugin for Hermes Agent v0.23.6 |
+| Model | Nemotron 3 Super 120B on Amazon Bedrock (us-east-1), paid with the AWS Activate credits that came through Inception |
+| Bridge | A local OpenAI-compatible endpoint in front of Bedrock. The sandbox cannot use the AWS SDK, so the key that enters it is a placeholder that is valid only at that one local address |
+| Policy | No internet access from the sandbox; the profile's key files are on the policy's denied list |
+
+**Checked on day one (8 Dec 2026):**
+
+- A terminal command ran inside the container: the answer carried a product of two numbers chosen for that run and
+  the container's own hostname, and the agent's event stream showed the terminal call.
+- A request from inside the sandbox to an outside website was blocked and listed for the operator to approve or
+  reject. We rejected it.
+- In the first test the model answered a "run this command" request **without calling the tool** and wrote a
+  plausible output. Since then every check reads the tool events, never the text alone.
+
+**Daily workload: a shadow of our GitHub-trending watcher.** The production routine (Claude on Bedrock) reads the
+day's trending repositories and alerts only when one improves a concrete piece of our stack. The list is text written
+by strangers, which is the reason to read it inside a sandbox with no keys and no network. Every morning Nemotron
+judges the same list inside OpenShell and a script compares both verdicts. It changes nothing in production.
+
+| Day | Repositories | Same verdict | Production alerts | Nemotron alerts | In common | Time | Cost at list |
+|---|---|---|---|---|---|---|---|
+| 8 Dec 2026 | 29 | 28 (96.6%) | 1 | 0 | 0 | 1.2 s | $0.002 |
+
+Reading written before counting: after 14 valid days, Nemotron can take the first-pass filter of this routine if it
+flags at least 2 of every 3 repositories that production alerted and adds at most one alert of its own per week.
+Day one does not meet it (it missed the only alert), and one day decides nothing.
+
 ## How we use Inception, and the plan
 
 **Used so far:** membership and positioning ("trained by SuperLeads on NVIDIA"); NVIDIA's open models and NGC

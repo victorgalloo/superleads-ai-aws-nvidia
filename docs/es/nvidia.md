@@ -44,6 +44,41 @@ Fable para entrenar otro modelo sin permiso por escrito), y el resultado es una 
 - La distancia con el mejor modelo cerrado (Fable 5.2: 8.2 con el juez 2) es de ~1.5 puntos; las palancas para cerrarla
   son mejores fichas, un maestro más fuerte y un modelo NVIDIA más grande (ver el plan).
 
+## El agente de operaciones dentro de NVIDIA OpenShell, con Nemotron (desde el 8 de diciembre de 2026)
+
+Un perfil de Constanza, nuestro agente de operaciones (hecho sobre Hermes Agent, de código abierto), ya corre dentro
+de un sandbox **NVIDIA OpenShell**, con **Nemotron 3 Super 120B** como modelo.
+
+| Pieza | Qué corre |
+|---|---|
+| Sandbox | NVIDIA OpenShell v0.1.9 (driver de Docker) en nuestro servidor de Amazon EC2, con el plugin de OpenShell para Hermes Agent v0.23.6 |
+| Modelo | Nemotron 3 Super 120B en Amazon Bedrock (us-east-1), pagado con los créditos de AWS Activate que llegaron por Inception |
+| Puente | Un punto de acceso local compatible con OpenAI delante de Bedrock. El sandbox no puede usar el SDK de AWS, así que la llave que entra es un sustituto que solo vale en esa dirección local |
+| Política | Sin salida a internet desde el sandbox; los archivos de llaves del perfil están en la lista de negados de la política |
+
+**Comprobado el primer día (8 de diciembre de 2026):**
+
+- Un comando de terminal corrió dentro del contenedor: la respuesta traía el producto de dos números elegidos para esa
+  corrida y el nombre del propio contenedor, y el registro de eventos del agente mostró la llamada a la terminal.
+- Una petición desde el sandbox a un sitio de fuera quedó bloqueada y en lista para que el operador la aprobara o la
+  rechazara. La rechazamos.
+- En la primera prueba el modelo contestó un «ejecuta este comando» **sin llamar a la herramienta** y escribió una
+  salida creíble. Desde entonces cada comprobación lee los eventos de herramientas, nunca solo el texto.
+
+**Trabajo diario: una sombra de nuestro vigía de repositorios en tendencia de GitHub.** La rutina de producción
+(Claude en Bedrock) lee los repositorios en tendencia del día y avisa solo cuando uno mejora una pieza concreta de lo
+nuestro. La lista es texto escrito por desconocidos, y por eso conviene leerla dentro de un sandbox sin llaves y sin
+red. Cada mañana Nemotron juzga la misma lista dentro de OpenShell y un script compara los dos veredictos. No cambia
+nada en producción.
+
+| Día | Repositorios | Mismo veredicto | Avisos de producción | Avisos de Nemotron | En común | Tiempo | Costo de lista |
+|---|---|---|---|---|---|---|---|
+| 8 dic 2026 | 29 | 28 (96.6%) | 1 | 0 | 0 | 1.2 s | $0.002 |
+
+Lectura escrita antes de contar: tras 14 días válidos, Nemotron puede tomar el primer filtro de esta rutina si marca
+al menos 2 de cada 3 repositorios que producción avisó y agrega como máximo un aviso propio por semana. El primer día
+no la cumple (se le fue el único aviso), y un día no decide nada.
+
 ## Cómo usamos Inception, y el plan
 
 **Usado hasta hoy:** la membresía y el posicionamiento («entrenado por SuperLeads sobre NVIDIA»); los modelos abiertos

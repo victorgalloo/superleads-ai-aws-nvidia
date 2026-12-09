@@ -5,6 +5,16 @@
 Registro semanal del trabajo nuevo en AWS y NVIDIA. Lo más nuevo arriba. Los números salen de nuestros registros; lo
 estimado se marca. Lo actualiza una rutina semanal del agente de operaciones (ver `ROUTINE.md`).
 
+## Semana del 5 al 11 de diciembre de 2026
+
+**Agente de operaciones**
+- **Constanza dentro de NVIDIA OpenShell, con Nemotron** (8 dic): un perfil del agente de operaciones ya corre en un
+  sandbox OpenShell v0.1.9 con Nemotron 3 Super 120B en Amazon Bedrock como modelo, sin salida a internet y sin llaves
+  adentro. Una corrida diaria en sombra repite ahí nuestro vigía de repositorios en tendencia de GitHub y lo compara con
+  producción: el primer día, mismo veredicto en 28 de 29 repositorios, pero se le fue el único aviso; 1.2 s y $0.002 a
+  precio de lista. La lectura (14 días, escrita antes de contar) y las comprobaciones del primer día están en
+  [NVIDIA](nvidia.md).
+
 ## Semana del 28 de noviembre al 4 de diciembre de 2026
 
 **IA de admisiones (NVIDIA + AWS)**

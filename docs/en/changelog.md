@@ -5,6 +5,15 @@
 Weekly log of new work done on AWS and NVIDIA. Newest first. Numbers come from our own logs; estimates are marked.
 Updated by a weekly routine of the operations agent (see `ROUTINE.md`).
 
+## Week of 5–11 Dec 2026
+
+**Operations agent**
+- **Constanza inside NVIDIA OpenShell, on Nemotron** (8 Dec): one profile of the operations agent now runs in an
+  OpenShell v0.1.9 sandbox with Nemotron 3 Super 120B on Amazon Bedrock as its model, with no internet access and no
+  keys inside. A daily shadow run repeats our GitHub-trending watcher there and compares it with production: day one,
+  same verdict on 28 of 29 repositories, but it missed the only alert; 1.2 s and $0.002 at list. The reading (14 days,
+  written before counting) and the day-one checks are in [NVIDIA](nvidia.md).
+
 ## Week of 28 Nov – 4 Dec 2026
 
 **Admissions AI (NVIDIA + AWS)**
