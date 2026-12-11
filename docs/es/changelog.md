@@ -14,6 +14,31 @@ estimado se marca. Lo actualiza una rutina semanal del agente de operaciones (ve
   producción: el primer día, mismo veredicto en 28 de 29 repositorios, pero se le fue el único aviso; 1.2 s y $0.002 a
   precio de lista. La lectura (14 días, escrita antes de contar) y las comprobaciones del primer día están en
   [NVIDIA](nvidia.md).
+  Al 11 dic: 4 corridas, 3 válidas (el 9 dic el modelo nombró un repositorio que no venía en la lista, así que ese día
+  no cuenta). En los 3 días válidos, mismo veredicto en 70 de 73 repositorios (95.9 %); producción dio 2 avisos y
+  Nemotron 1, ninguno en común. $0.006 USD a precio de lista en total. Tabla por día en [NVIDIA](nvidia.md).
+
+**IA de admisiones (NVIDIA + AWS)**
+- **Sexto entrenamiento (v11) en SageMaker, reportado tal cual:** la receta de la v7 sobre un set nuevo. No reemplaza a
+  la v7: afirmó algo sin respaldo en 24 de 674 turnos del examen contra un tope de 21 fijado antes de entrenar (nota
+  +0.04 y preferida +0.15 pareadas, sin bajar). Como no cumplió ese tope, la prueba dura no se lanzó. Costo del ciclo:
+  $93.85 USD a precio de lista.
+- **Reparto de modelos v1, medido fuera de línea y sin gasto:** nuestro Nemotron entrenado contesta primero y Claude
+  entra en datos concretos, mensajes largos o una respuesta que no pasa las revisiones del harness. Le gana al modelo
+  chico solo por +0.2 a +0.3 puntos, pero queda más de 1 punto abajo de Claude solo, así que queda apagado.
+- **Caché del juez en Bedrock:** para el ensayo diario en sombra, una medición de equivalencia fijada antes de correr
+  (200 turnos, 3 pasadas) se cumplió y el costo por turno juzgado bajó de $0.0339 a $0.0184 USD. La caché se enciende
+  solo en ese ensayo, con regreso a la petición de siempre si Bedrock la rechaza.
+
+**Construido en público**
+- **Hermes Multiplayer** (10 dic, Supabase x Claude Community Build Day, Ciudad de México): un agente para muchos
+  equipos, con Auth, seguridad por fila y Realtime de Supabase; Claude orquesta y un modelo abierto hace el trabajo
+  pesado, los dos en **Amazon Bedrock**, con los tokens reales guardados por cliente. Un segundo trabajador en **Rust
+  sobre el SDK de Strands Agents** le deja a Claude solo dos herramientas. Probado contra el proyecto real: el usuario de
+  un cliente lee 0 renglones de otro. Repo público: https://github.com/victorgalloo/hermes-multiplayer
+
+**Números**
+- SageMaker acumulado: 114 jobs, 115.9 horas facturables, $1,333.13 USD (estimado a precio de lista; ensayos diarios en sombra de la v7 y el entrenamiento v11).
 
 ## Semana del 28 de noviembre al 4 de diciembre de 2026
 

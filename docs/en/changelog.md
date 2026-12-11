@@ -13,6 +13,31 @@ Updated by a weekly routine of the operations agent (see `ROUTINE.md`).
   keys inside. A daily shadow run repeats our GitHub-trending watcher there and compares it with production: day one,
   same verdict on 28 of 29 repositories, but it missed the only alert; 1.2 s and $0.002 at list. The reading (14 days,
   written before counting) and the day-one checks are in [NVIDIA](nvidia.md).
+  By 11 Dec: 4 runs, 3 valid (on 9 Dec the model named a repository that was not on the list, so that day does not
+  count). Across the 3 valid days, same verdict on 70 of 73 repositories (95.9%); production raised 2 alerts and
+  Nemotron 1, none in common. $0.006 at list in total. Table by day in [NVIDIA](nvidia.md).
+
+**Admissions AI (NVIDIA + AWS)**
+- **Sixth training run (v11) on SageMaker, reported as is:** same recipe as v7 on a new data set. It does not replace
+  v7: it made an unsupported claim in 24 of 674 exam turns against a cap of 21 fixed before training (score +0.04 and
+  preference +0.15 paired, without dropping). Because it missed that bar, the stress test was not launched. Cycle cost
+  $93.85 at list.
+- **Model routing v1, measured offline at zero cost:** our trained Nemotron answers first and Claude steps in for
+  concrete facts, long messages or an answer that fails the harness checks. It beats the small model alone by +0.2 to
+  +0.3 points, but stays more than 1 point below Claude alone, so it ships turned off.
+- **Judge prompt caching on Bedrock:** for the daily shadow test, a pre-registered equivalence check (200 turns, 3
+  passes) held, and cost per judged turn went from $0.0339 to $0.0184. Caching is on only for that test, with a
+  fallback to the plain request if Bedrock rejects it.
+
+**Built in public**
+- **Hermes Multiplayer** (10 Dec, Supabase x Claude Community Build Day, Mexico City): one agent serving many teams,
+  with Supabase Auth, row-level security and Realtime; Claude orchestrates and an open model does the heavy lifting,
+  both on **Amazon Bedrock**, with real token counts stored per tenant. A second worker in **Rust on the Strands Agents
+  SDK** gives Claude only two tools. Tested against the live project: a user from one tenant reads 0 rows of another.
+  Public repo: https://github.com/victorgalloo/hermes-multiplayer
+
+**Numbers**
+- SageMaker total: 114 jobs, 115.9 billable hours, $1,333.13 (estimate at list price; daily shadow tests of v7 and the v11 run).
 
 ## Week of 28 Nov – 4 Dec 2026
 

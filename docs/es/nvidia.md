@@ -74,10 +74,14 @@ nada en producción.
 | Día | Repositorios | Mismo veredicto | Avisos de producción | Avisos de Nemotron | En común | Tiempo | Costo de lista |
 |---|---|---|---|---|---|---|---|
 | 8 dic 2026 | 29 | 28 (96.6%) | 1 | 0 | 0 | 1.2 s | $0.002 |
+| 9 dic 2026 | 21 | no válido: el modelo nombró un repositorio que no venía en la lista | 0 | 2 | 0 | 19.1 s | $0.002 |
+| 10 dic 2026 | 20 | 19 (95.0%) | 0 | 1 | 0 | 7.7 s | $0.002 |
+| 11 dic 2026 | 24 | 23 (95.8%) | 1 | 0 | 0 | 3.8 s | $0.002 |
 
 Lectura escrita antes de contar: tras 14 días válidos, Nemotron puede tomar el primer filtro de esta rutina si marca
-al menos 2 de cada 3 repositorios que producción avisó y agrega como máximo un aviso propio por semana. El primer día
-no la cumple (se le fue el único aviso), y un día no decide nada.
+al menos 2 de cada 3 repositorios que producción avisó y agrega como máximo un aviso propio por semana. Van 3 días
+válidos de 14: Nemotron atrapó 0 de los 2 avisos de producción y agregó 1 propio. Hoy no llega a la lectura; con 11
+días por delante todavía no decide nada.
 
 ## Cómo usamos Inception, y el plan
 

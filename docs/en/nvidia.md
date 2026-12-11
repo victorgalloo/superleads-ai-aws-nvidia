@@ -72,10 +72,13 @@ judges the same list inside OpenShell and a script compares both verdicts. It ch
 | Day | Repositories | Same verdict | Production alerts | Nemotron alerts | In common | Time | Cost at list |
 |---|---|---|---|---|---|---|---|
 | 8 Dec 2026 | 29 | 28 (96.6%) | 1 | 0 | 0 | 1.2 s | $0.002 |
+| 9 Dec 2026 | 21 | not valid: the model named a repository that was not on the list | 0 | 2 | 0 | 19.1 s | $0.002 |
+| 10 Dec 2026 | 20 | 19 (95.0%) | 0 | 1 | 0 | 7.7 s | $0.002 |
+| 11 Dec 2026 | 24 | 23 (95.8%) | 1 | 0 | 0 | 3.8 s | $0.002 |
 
 Reading written before counting: after 14 valid days, Nemotron can take the first-pass filter of this routine if it
 flags at least 2 of every 3 repositories that production alerted and adds at most one alert of its own per week.
-Day one does not meet it (it missed the only alert), and one day decides nothing.
+So far, 3 valid days of 14: Nemotron caught 0 of the 2 production alerts and added 1 of its own. It is short of the bar today; with 11 days left it decides nothing yet.
 
 ## How we use Inception, and the plan
 

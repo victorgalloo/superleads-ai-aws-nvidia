@@ -25,8 +25,8 @@ Contiene **solo documentación**: nada de código, nada de datos de clientes, ni
 **Lo que construimos con los créditos hasta hoy (oct–dic 2026):**
 
 - **Constanza, nuestra IA, encendida 24/7** en Amazon EC2 en **mx-central-1 (México)** con Claude en **Amazon Bedrock**.
-- **Nuestro propio modelo de admisiones**: NVIDIA Nemotron entrenado con GPU de **Amazon SageMaker** (75 jobs,
-  $787.26 USD a precio de lista), a partir de un corpus anonimizado de 1.3M mensajes en **Amazon S3**.
+- **Nuestro propio modelo de admisiones**: NVIDIA Nemotron entrenado con GPU de **Amazon SageMaker** (114 jobs,
+  $1,333.13 USD a precio de lista), a partir de un corpus anonimizado de 1.3M mensajes en **Amazon S3**.
 - **Un examen a ciegas** de 300 mensajes reales de prospectos, calificado en Bedrock, que nos dice a qué sistema
   confiarle una escuela.
 - **Uso medido en AWS del 13 de octubre al 3 de diciembre de 2026: $18,352 USD**, cubierto con créditos (Cost
@@ -40,7 +40,7 @@ que pasar de ~100 instituciones a varias veces eso sume carga en la nube, no per
 |---|---|---|---|
 | Constanza, operación | Bedrock (Claude) + EC2 mx-central-1 | ~47,800 llamadas al modelo desde oct; 140 rutinas activas | Más rutinas y canales; ~$9.3k USD los próximos 6 meses |
 | Constanza, conversaciones de admisiones | Bedrock (harness) + endpoint de SageMaker | Solo examen sin conexión: 8.2 / 10 contra 4.2 de la IA de hoy | Piloto en una escuela ~$7k USD por 3 meses, luego institución por institución |
-| Nuestro propio modelo | GPU de SageMaker (L40S, H100) + S3 | 75 jobs, 71.4 h, ~337 GB en S3 | Siguiente fase del laboratorio ~$0.9k–2.1k USD; Nemotron más grande en H100 |
+| Nuestro propio modelo | GPU de SageMaker (L40S, H100) + S3 | 114 jobs, 115.9 h, ~647 GB en S3 | Siguiente fase del laboratorio ~$0.9k–2.1k USD; Nemotron más grande en H100 |
 | Llamadas | Amazon Transcribe o ASR de NVIDIA en GPU | 621 h de llamadas en el CRM, ninguna transcrita | ~$60 USD (GPU) a ~$900 USD (Transcribe) por el acumulado; crece con cada institución |
 
 La región importa: Constanza ya corre en **mx-central-1** y queremos ser un caso de referencia para ella.
@@ -120,7 +120,7 @@ Metodología y advertencias completas: [Entrenamiento y evaluación](docs/es/tra
 
 | Concepto | Valor |
 |---|---|
-| Jobs de GPU en SageMaker (us-east-1) | 75 jobs, 71.4 horas facturables, **$787.26 USD** (estimado a precio de lista; casi todo en 4× L40S spot; tope de $1,500 USD para entrenar v8–v9) |
+| Jobs de GPU en SageMaker (us-east-1) | 114 jobs, 115.9 horas facturables, **$1,333.13 USD** (estimado a precio de lista; casi todo en 4× L40S spot; tope de $1,500 USD para entrenar v8–v9) |
 | Llamadas a Bedrock del examen | Semana del 21 al 27 de nov: 188,706 llamadas (149,673 a Nemotron 3 Super 120B como maestro; el resto, jueces y modelos de referencia) |
 | Bedrock de Constanza (desde oct-2026) | ~47,800 llamadas al modelo, ~$3,140 USD a precio de lista (estimación del propio agente). Facturado por Claude en Bedrock en toda la cuenta al 3-dic: $16,069 USD (Cost Explorer) |
 | Corpus de entrenamiento en S3 | 1 bucket, 4,993 objetos, ~337 GB (datos anonimizados, checkpoints, salidas) |
